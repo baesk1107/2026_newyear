@@ -1,0 +1,761 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --main: #ff5096;
+  --sub: #d6ff70;
+  --dark: #000000;
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  font-family: 'Poppins', 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--dark);
+  color: var(--text-primary);
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* Comet cursor */
+.comet-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.comet-head {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.2s ease-out;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff, 0 0 15px var(--main), 0 0 30px var(--main), 0 0 50px rgba(255, 80, 150, 0.4);
+}
+
+.comet-trail {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.5), 0 0 8px rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+/* ========================================
+   Neon Sign Animations
+   ======================================== */
+/* neonFlicker removed — static glow only */
+
+/* neonGlow removed — static glow only */
+
+@keyframes neonPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px var(--main), 0 0 20px rgba(255, 80, 150, 0.3), 0 0 40px rgba(255, 80, 150, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 15px var(--main), 0 0 30px rgba(255, 80, 150, 0.4), 0 0 60px rgba(255, 80, 150, 0.25);
+  }
+}
+
+@keyframes symbolFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ========================================
+   Landing Overlay
+   ======================================== */
+.landing-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.landing-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  text-align: center;
+}
+
+.landing-logo {
+  width: 95vw;
+  max-width: 1400px;
+  /* Static outer glow only */
+  filter: drop-shadow(0 0 10px var(--main)) drop-shadow(0 0 25px var(--main)) drop-shadow(0 0 50px rgba(255, 80, 150, 0.4));
+}
+
+.landing-year {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: #ffffff;
+  margin-top: -24px;
+  padding-left: 0.15em;
+  /* compensate letter-spacing for center alignment */
+  text-shadow:
+    0 0 10px rgba(255, 80, 150, 0.6),
+    0 0 30px rgba(255, 80, 150, 0.3),
+    0 0 60px rgba(255, 80, 150, 0.15);
+}
+
+.landing-enter {
+  margin-top: 48px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid rgba(255, 80, 150, 0.4);
+  animation: neonPulse 2.5s ease-in-out infinite, symbolFloat 3s ease-in-out infinite;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0;
+}
+
+.landing-enter:hover {
+  transform: scale(1.15);
+  border-color: var(--main);
+  box-shadow: 0 0 20px var(--main), 0 0 40px rgba(255, 80, 150, 0.4), 0 0 80px rgba(255, 80, 150, 0.2);
+}
+
+.landing-enter img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.landing-hint {
+  margin-top: 24px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+}
+
+/* ========================================
+   HTML overlay for section info panels
+   ======================================== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================
+   Top-left Planet Title
+   ======================================== */
+.planet-title {
+  pointer-events: auto;
+  position: fixed;
+  top: 40px;
+  left: 48px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.planet-title h2 {
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--main);
+  text-shadow:
+    0 0 20px rgba(255, 80, 150, 0.5),
+    0 0 40px rgba(255, 80, 150, 0.2);
+  line-height: 1;
+}
+
+.planet-title-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(10, 5, 20, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 80, 150, 0.3);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.planet-title-close:hover {
+  color: var(--main);
+  border-color: var(--main);
+  box-shadow: 0 0 15px rgba(255, 80, 150, 0.3);
+  transform: scale(1.1);
+}
+
+/* ========================================
+   Circular Infographic Layout — 200% enlarged
+   ======================================== */
+.infographic-container {
+  pointer-events: auto;
+  position: relative;
+  width: 1200px;
+  height: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.infographic-item {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: rgba(10, 5, 20, 0.8);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 80, 150, 0.2);
+  box-shadow: 0 0 20px rgba(255, 80, 150, 0.08), inset 0 0 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.infographic-item:hover {
+  border-color: rgba(255, 80, 150, 0.5);
+  box-shadow: 0 0 30px rgba(255, 80, 150, 0.15), inset 0 0 15px rgba(255, 80, 150, 0.05);
+  transform: scale(1.08);
+}
+
+.infographic-item.selected {
+  border-color: var(--main);
+  box-shadow: 0 0 40px rgba(255, 80, 150, 0.3), 0 0 80px rgba(255, 80, 150, 0.1), inset 0 0 20px rgba(255, 80, 150, 0.1);
+  transform: scale(1.12);
+}
+
+.infographic-item span {
+  font-size: 1.36rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+  white-space: pre-line;
+}
+
+.infographic-item.sub-header {
+  border-color: rgba(214, 255, 112, 0.3);
+  width: 150px;
+  height: 150px;
+}
+
+.infographic-item.sub-header span {
+  font-weight: 600;
+  color: var(--sub);
+  font-size: 1.44rem;
+}
+
+.infographic-item.sub-header:hover {
+  border-color: rgba(214, 255, 112, 0.5);
+  box-shadow: 0 0 30px rgba(214, 255, 112, 0.1);
+}
+
+.infographic-item.sub-header.selected {
+  border-color: var(--sub);
+  box-shadow: 0 0 40px rgba(214, 255, 112, 0.25), 0 0 80px rgba(214, 255, 112, 0.08);
+}
+
+/* ========================================
+   Detail Panel
+   ======================================== */
+.detail-panel {
+  pointer-events: auto;
+  position: fixed;
+  z-index: 150;
+  max-width: 600px;
+  width: max-content;
+  min-width: 360px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(160, 160, 160, 0.5);
+  border-radius: 0;
+  padding: 36px 40px;
+  box-shadow: none;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.detail-panel::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  pointer-events: none;
+  background:
+    linear-gradient(#ffffff, #ffffff) top left,
+    linear-gradient(#ffffff, #ffffff) top right,
+    linear-gradient(#ffffff, #ffffff) bottom left,
+    linear-gradient(#ffffff, #ffffff) bottom right;
+  background-size: 10px 10px;
+  background-repeat: no-repeat;
+  background-position: top left, top right, bottom left, bottom right;
+}
+
+.detail-panel-header {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--main);
+  margin-bottom: 14px;
+  letter-spacing: 0.03em;
+}
+
+.detail-panel-body {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* ========================================
+   Bottom Planet Navigation Bar
+   ======================================== */
+.planet-nav {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  left: auto;
+  width: fit-content;
+  z-index: 200;
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px;
+  background: rgba(5, 5, 20, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.planet-nav button {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-family: 'Poppins', 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 8px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.planet-nav button:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.planet-nav .nav-home {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.planet-nav .nav-home:hover {
+  color: var(--main);
+}
+
+.planet-nav .nav-home.active {
+  color: var(--main);
+  background: rgba(255, 80, 150, 0.08);
+  border-color: rgba(255, 80, 150, 0.15);
+}
+
+.planet-nav .nav-item.active {
+  color: var(--text-primary);
+  background: rgba(255, 80, 150, 0.08);
+  border-color: var(--accent, var(--main));
+  text-shadow: 0 0 10px var(--accent, var(--main));
+  box-shadow: 0 0 20px rgba(255, 80, 150, 0.1);
+}
+
+/* ========================================
+   Export Map Overlay
+   ======================================== */
+.export-map-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 20, 0.6) 0%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.export-map-title {
+  pointer-events: auto;
+  position: fixed;
+  top: 40px;
+  left: 48px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.export-map-title h2 {
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--main);
+  text-shadow:
+    0 0 20px rgba(255, 80, 150, 0.5),
+    0 0 40px rgba(255, 80, 150, 0.2);
+  line-height: 1;
+}
+
+.export-map-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(10, 5, 20, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 80, 150, 0.3);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.export-map-close:hover {
+  color: var(--main);
+  border-color: var(--main);
+  box-shadow: 0 0 15px rgba(255, 80, 150, 0.3);
+  transform: scale(1.1);
+}
+
+.export-map-container {
+  pointer-events: auto;
+  position: relative;
+  width: 85vw;
+  max-width: 1400px;
+  height: 70vh;
+  max-height: 800px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 73% 38%, rgba(255, 80, 150, 0.06) 0%, transparent 30%),
+    radial-gradient(circle at 15% 37%, rgba(255, 80, 150, 0.04) 0%, transparent 25%),
+    rgba(5, 5, 15, 0.5);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.5), inset 0 0 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.export-map-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---- Markers ---- */
+.export-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+
+.export-marker-symbol {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--main);
+  box-shadow: 0 0 20px rgba(255, 80, 150, 0.4), 0 0 40px rgba(255, 80, 150, 0.15);
+}
+
+.export-marker-symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.export-marker-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.export-marker.future .export-marker-dot {
+  background: var(--main);
+  box-shadow: 0 0 10px rgba(255, 80, 150, 0.6), 0 0 20px rgba(255, 80, 150, 0.3);
+}
+
+.export-marker-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+.export-marker.future .export-marker-label {
+  color: var(--main);
+}
+
+.export-marker-subtitle {
+  font-size: 0.55rem;
+  font-weight: 400;
+  color: var(--main);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-top: -4px;
+}
+
+/* Pulse ring animation */
+.export-marker-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.export-marker-pulse.export {
+  animation: markerPulse 2.5s ease-out infinite;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  margin-top: -12px;
+}
+
+.export-marker-pulse.future {
+  animation: markerPulseFuture 2.5s ease-out infinite;
+  border: 1px solid rgba(255, 80, 150, 0.4);
+  margin-top: -12px;
+}
+
+.export-marker-pulse.symbol {
+  width: 52px;
+  height: 52px;
+  animation: markerPulseSymbol 2.5s ease-out infinite;
+  border: 1px solid rgba(255, 80, 150, 0.3);
+  margin-top: -16px;
+}
+
+@keyframes markerPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes markerPulseFuture {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes markerPulseSymbol {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ---- Legend ---- */
+.export-map-legend {
+  position: absolute;
+  bottom: 28px;
+  right: 32px;
+  display: flex;
+  gap: 20px;
+  z-index: 3;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot.export {
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+.legend-dot.future {
+  background: var(--main);
+  box-shadow: 0 0 6px rgba(255, 80, 150, 0.4);
+}
+
+/* ========================================
+   Responsive Touch
+   ======================================== */
+@media (max-width: 768px) {
+  .overlay {
+    padding: 20px 16px 100px;
+  }
+
+  .infographic-container {
+    width: 700px;
+    height: 700px;
+  }
+
+  .infographic-item {
+    width: 100px;
+    height: 100px;
+    padding: 10px;
+  }
+
+  .infographic-item span {
+    font-size: 0.6rem;
+  }
+
+  .infographic-item.sub-header {
+    width: 90px;
+    height: 90px;
+  }
+
+  .planet-title {
+    top: 20px;
+    left: 20px;
+  }
+
+  .planet-title h2 {
+    font-size: 32px;
+  }
+
+  .detail-panel {
+    padding: 18px 20px;
+  }
+
+  .landing-logo {
+    width: 95vw;
+  }
+
+  .landing-year {
+    font-size: 7rem;
+  }
+
+  .planet-nav {
+    gap: 2px;
+    padding: 4px 8px;
+  }
+
+  .planet-nav button {
+    font-size: 0.65rem;
+    padding: 6px 10px;
+  }
+}
